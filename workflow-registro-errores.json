@@ -1,0 +1,121 @@
+{
+  "name": "Sofía - Registro de errores",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c3b230d0-f58e-47d0-8378-d9cd160fb724",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "serviceAccount",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/15zYU8blxMpm08XXxHNymcLe7acTwy4NWonmCFZHOYgs/edit?gid=1531972712#gid=1531972712",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Errores",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "fecha": "={{ $now.setZone('America/Cancun').toFormat('yyyy-MM-dd HH:mm') }}",
+            "nodo": "={{ $json.execution.lastNodeExecuted }}",
+            "error": "={{ $json.execution.error.message }}",
+            "ejecucion": "={{ $json.execution.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nodo",
+              "displayName": "nodo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ejecucion",
+              "displayName": "ejecucion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "3fdc5631-bf05-4172-9342-a92f6b699dde",
+      "name": "Guardar en hoja Errores",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        128,
+        0
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "qltFqTl7CNtVuckm",
+          "name": "Google Service Account account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Guardar en hoja Errores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5f3d8749-9a01-412e-8f75-51f3d544e576",
+  "meta": {
+    "instanceId": "4cc0450650f28ec4a72dd666e05188ae5caf6915a00164d0c629067866e93b7a"
+  },
+  "nodeGroups": [],
+  "id": "s8svsGqEQHo6eIGB",
+  "tags": []
+}
